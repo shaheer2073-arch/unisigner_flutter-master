@@ -10,7 +10,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -18,7 +18,10 @@ class HomeScreen extends StatelessWidget {
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF2563EB), Color(0xFF9333EA)], // blue-600 to purple-600
+              colors: [
+                Color(0xFF2563EB),
+                Color(0xFF9333EA),
+              ], // blue-600 to purple-600
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
             ),
@@ -50,7 +53,10 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
@@ -59,10 +65,7 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     const Text(
                       'Current Language',
-                      style: TextStyle(
-                        color: Color(0xFFDBEAFE),
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Color(0xFFDBEAFE), fontSize: 12),
                     ),
                     Text(
                       appState.selectedLanguage.name.toUpperCase(),
@@ -78,7 +81,7 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-        
+
         // Content
         Expanded(
           child: ListView(
@@ -99,7 +102,10 @@ class HomeScreen extends StatelessWidget {
                     child: _QuickActionButton(
                       title: 'Start Translation',
                       icon: LucideIcons.languages,
-                      colors: const [Color(0xFF3B82F6), Color(0xFF2563EB)], // blue-500 to blue-600
+                      colors: const [
+                        Color(0xFF3B82F6),
+                        Color(0xFF2563EB),
+                      ], // blue-500 to blue-600
                       onTap: () => appState.setCurrentScreen(Screen.translator),
                     ),
                   ),
@@ -108,7 +114,10 @@ class HomeScreen extends StatelessWidget {
                     child: _QuickActionButton(
                       title: 'Browse Dictionary',
                       icon: LucideIcons.search,
-                      colors: const [Color(0xFF22C55E), Color(0xFF16A34A)], // green-500 to green-600
+                      colors: const [
+                        Color(0xFF22C55E),
+                        Color(0xFF16A34A),
+                      ], // green-500 to green-600
                       onTap: () => appState.setCurrentScreen(Screen.dictionary),
                     ),
                   ),
@@ -168,11 +177,7 @@ class _QuickActionButton extends StatelessWidget {
                   color: Colors.white.withOpacity(0.2),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  icon,
-                  color: Colors.white,
-                  size: 24,
-                ),
+                child: Icon(icon, color: Colors.white, size: 24),
               ),
               const SizedBox(height: 12),
               Text(
